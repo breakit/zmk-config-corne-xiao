@@ -22,7 +22,7 @@
 // TODO(hardware): verify DR polarity once the sensor is wired in.
 &xiao_i2c {
     glidepoint: glidepoint@2a {
-        compatible = "cirque,pinnacle-i2c";
+        compatible = "cirque,pinnacle";
         reg = <0x2a>;
         data-ready-gpios = <&xiao_d 5 GPIO_ACTIVE_HIGH>;
         sensitivity = "4x";
