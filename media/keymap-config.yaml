@@ -455,6 +455,8 @@ parse_config:
     "&msc MOVE_Y(ZMK_MOUSE_DEFAULT_SCRL_VAL)": { t: "$$mdi:unfold-more-horizontal$$", h: "down" }
     "&msc MOVE_Y(-ZMK_MOUSE_DEFAULT_SCRL_VAL)": { t: "$$mdi:unfold-more-horizontal$$", h: "up" }
     "&msc MOVE_X(-ZMK_MOUSE_DEFAULT_SCRL_VAL)": { t: "$$mdi:unfold-more-vertical$$", h: "right" }
+    "&msc SCRL_UP": { t: "$$mdi:unfold-more-vertical$$", h: "up" }
+    "&msc SCRL_DOWN": { t: "$$mdi:unfold-more-vertical$$", h: "down" }
     # Mouse buttons
     "&mkp LCLK": { t: "$$mdi:mouse-left-click-outline$$", h: "primary" }
     "&mkp MB1": { t: "$$mdi:mouse-left-click-outline$$", h: "primary" }

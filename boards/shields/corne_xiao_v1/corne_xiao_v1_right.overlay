@@ -14,3 +14,26 @@
         , <&xiao_d 6 GPIO_ACTIVE_HIGH>
         ;
 };
+
+// Cirque Glidepoint (40mm, TM040040) trackpad on the shared I2C bus (the OLED
+// sits at 0x3c, the Glidepoint at its default 0x2a). The DR (data-ready) line
+// goes to the free D5 pin; the Zephyr driver triggers on the edge to ACTIVE
+// (rising edge = data ready), so GPIO_ACTIVE_HIGH matches a direct connection.
+// TODO(hardware): verify DR polarity once the sensor is wired in.
+&xiao_i2c {
+    glidepoint: glidepoint@2a {
+        compatible = "cirque,pinnacle-i2c";
+        reg = <0x2a>;
+        data-ready-gpios = <&xiao_d 5 GPIO_ACTIVE_HIGH>;
+        sensitivity = "4x";
+        data-mode = "relative";
+        primary-tap-enable;
+        status = "okay";
+    };
+};
+
+// Route the physical Glidepoint on this half through the split-input proxy so
+// the central (left) half receives its events.
+&glidepoint_split {
+    device = <&glidepoint>;
+};

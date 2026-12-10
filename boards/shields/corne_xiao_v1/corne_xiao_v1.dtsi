@@ -42,6 +42,27 @@ RC(2,0) RC(2,1) RC(2,2) RC(2,3) RC(2,4) RC(2,5)                 RC(2,6) RC(2,7) 
         , <&xiao_d 3 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
         ;
     };
+
+    // Pointing support: a Cirque Glidepoint (40mm) on the right (peripheral)
+    // half is proxied to the central half over the split transport via a
+    // `zmk,input-split` device. The listener is defined here (shared) but
+    // disabled; the central overlay enables it so keymaps can reference it on
+    // both halves without an undefined reference.
+    split_inputs {
+      #address-cells = <1>;
+      #size-cells = <0>;
+
+      glidepoint_split: glidepoint_split@0 {
+        compatible = "zmk,input-split";
+        reg = <0>;
+      };
+    };
+
+    glidepoint_listener: glidepoint_listener {
+      compatible = "zmk,input-listener";
+      status = "disabled";
+      device = <&glidepoint_split>;
+    };
 };
 
 &xiao_i2c {

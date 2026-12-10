@@ -10,3 +10,9 @@
         , <&gpio0 10 GPIO_ACTIVE_HIGH>
         ;
 };
+
+// Enable the shared Glidepoint listener on the central (left) half so events
+// proxied from the right half reach the host as a HID mouse report.
+&glidepoint_listener {
+    status = "okay";
+};
